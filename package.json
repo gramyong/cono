@@ -1,0 +1,11 @@
+{
+  "name": "coin-karaoke-finder",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "내 위치 기준으로 주변 코인노래방을 찾는 모바일 웹앱",
+  "scripts": {
+    "test": "node --test test/",
+    "start": "python -m http.server 5173"
+  }
+}

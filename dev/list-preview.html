@@ -1,0 +1,59 @@
+<!doctype html>
+<!--
+  개발용 확인 페이지: 카카오 키 없이 결과 카드 디자인만 확인한다.
+  실제 앱은 / (index.html) 이다.
+-->
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>리스트 렌더링 확인 (개발용)</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <h1 class="title">🎤 내 주변 코인노래방</h1>
+      <form class="search" onsubmit="return false">
+        <input type="search" placeholder="지역 검색 (예: 강남역)">
+        <button class="btn-search" type="submit">검색</button>
+        <button class="btn-locate" type="button">내 위치</button>
+      </form>
+      <div class="radius" id="radiusGroup" role="group" aria-label="검색 반경">
+        <button type="button" aria-pressed="false">500m</button>
+        <button type="button" aria-pressed="true">1km</button>
+        <button type="button" aria-pressed="false">2km</button>
+        <button type="button" aria-pressed="false">3km</button>
+      </div>
+      <p class="banner">위치 권한이 꺼져 있어요. 기준을 강남역으로 잡았습니다 — 지역을 검색해 보세요.</p>
+    </header>
+    <div class="map">
+      <div class="map-fallback">개발용 확인 페이지에서는 지도를 띄우지 않습니다.</div>
+    </div>
+    <section class="results">
+      <div class="results-head">
+        <span class="results-count">4곳</span>
+        <span class="results-center">강남역 기준</span>
+      </div>
+      <ul class="list" id="list"></ul>
+    </section>
+  </div>
+
+  <script type="module">
+    import { renderList, bindList, onCardSelect, highlight } from '../src/list.js';
+
+    const SAMPLE = [
+      { id: '1', name: '세븐스타 코인노래방 강남점', roadAddress: '서울 강남구 강남대로 396', address: '', phone: '02-555-1234', lat: 37.4979, lng: 127.0276, distanceM: 120, placeUrl: 'http://place.map.kakao.com/1' },
+      { id: '2', name: '코인노래연습장 역삼', roadAddress: '서울 강남구 테헤란로 152', address: '', phone: '', lat: 37.5006, lng: 127.0366, distanceM: 850, placeUrl: 'http://place.map.kakao.com/2' },
+      { id: '3', name: '수 코인노래방 신논현', roadAddress: '서울 서초구 강남대로 483', address: '', phone: '02-333-9876', lat: 37.5045, lng: 127.0250, distanceM: 1240, placeUrl: '' },
+      { id: '4', name: '뮤직팩토리 코인노래방', roadAddress: '서울 강남구 봉은사로 114', address: '', phone: '02-777-2222', lat: 37.5090, lng: 127.0300, distanceM: null, placeUrl: 'http://place.map.kakao.com/4' },
+    ];
+
+    const listEl = document.getElementById('list');
+    bindList(listEl);
+    onCardSelect((id) => highlight(listEl, id));
+    renderList(listEl, SAMPLE);
+    highlight(listEl, '1');
+  </script>
+</body>
+</html>

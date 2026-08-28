@@ -1,0 +1,6 @@
+# 카카오 JavaScript 키가 들어가는 파일 (config.example.js 를 복사해서 만드세요)
+src/config.js
+
+node_modules/
+.DS_Store
+Thumbs.db

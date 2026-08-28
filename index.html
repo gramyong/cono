@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>내 주변 코인노래방</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- 카카오 JS 키가 없을 때만 보이는 안내 화면 -->
+  <div class="setup" id="setup" hidden>
+    <div class="setup-card">
+      <h1>🎤 거의 다 됐어요</h1>
+      <p>지도를 띄우려면 카카오 JavaScript 키가 필요합니다. 무료이고 5분 걸립니다.</p>
+      <ol>
+        <li><a href="https://developers.kakao.com/console/app" target="_blank" rel="noreferrer">카카오 개발자 콘솔</a>에서 애플리케이션을 만듭니다.</li>
+        <li><b>앱 키 → JavaScript 키</b>를 복사합니다.</li>
+        <li><b>플랫폼 → Web</b>에 <code>http://localhost:5173</code> 을 등록합니다.</li>
+        <li><b>카카오 로그인</b> 활성화는 필요 없습니다. 지도 API는 키만 있으면 됩니다.</li>
+        <li><code>src/config.js</code> 의 <code>KAKAO_JS_KEY</code> 에 붙여넣고 새로고침합니다.</li>
+      </ol>
+      <p class="setup-note">자세한 내용은 <code>README.md</code> 에 있습니다.</p>
+    </div>
+  </div>
+
+  <div class="app" id="app" hidden>
+    <header class="top">
+      <h1 class="title">🎤 내 주변 코인노래방</h1>
+
+      <form class="search" id="regionForm">
+        <input id="regionInput" type="search" placeholder="지역 검색 (예: 강남역)" autocomplete="off" enterkeyhint="search">
+        <button class="btn-search" type="submit">검색</button>
+        <button class="btn-locate" type="button" id="myLocationBtn" title="내 위치로">내 위치</button>
+      </form>
+      <p class="inline-error" id="regionError" hidden></p>
+
+      <div class="radius" id="radiusGroup" role="group" aria-label="검색 반경"></div>
+
+      <p class="banner" id="banner" hidden></p>
+    </header>
+
+    <div class="map" id="map">
+      <div class="map-fallback" id="mapFallback" hidden></div>
+    </div>
+
+    <section class="results">
+      <div class="results-head">
+        <span class="results-count" id="resultCount">불러오는 중…</span>
+        <span class="results-center" id="centerLabel"></span>
+      </div>
+      <ul class="list" id="list"></ul>
+    </section>
+  </div>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
