@@ -1,5 +1,7 @@
-# 카카오 JavaScript 키가 들어가는 파일 (config.example.js 를 복사해서 만드세요)
-src/config.js
+# src/config.js 는 의도적으로 커밋한다.
+# 카카오 JavaScript 키는 브라우저에 그대로 노출되는 값이라 비밀이 아니고,
+# 실제 보안 경계는 카카오 콘솔의 JavaScript SDK 도메인 허용 목록이다.
+# 반대로 REST API 키는 서버용 비밀키이므로 절대 커밋하지 않는다.
 
 node_modules/
 .DS_Store
