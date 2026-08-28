@@ -51,7 +51,8 @@ async function main() {
   try {
     await mapView.loadSdk(KAKAO_JS_KEY);
   } catch {
-    showMapFallback('지도를 불러오지 못했어요. 네트워크 상태와 카카오 콘솔의 도메인 등록을 확인해 주세요.');
+    // 이 단계에서 가장 흔한 원인은 카카오 콘솔에 현재 주소가 등록되지 않은 것(401)이다.
+    showMapFallback(`지도를 불러오지 못했어요.<br>카카오 콘솔의 <b>플랫폼 → Web 사이트 도메인</b>에 <code>${location.origin}</code> 이 등록돼 있는지 확인해 주세요.`);
     listView.renderError(el.list, '지도 API를 불러오지 못해 검색할 수 없어요.');
     return;
   }
